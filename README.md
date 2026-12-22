@@ -1,47 +1,52 @@
-# Bestluoder
+# 羅得 · Te Lo (`Bestluoder`)
 
-### C# / .NET 軟體工程師
+**C# / .NET 軟體工程師** · 新竹 / 台北  
+*C# / .NET Software Engineer — Desktop Engineering (WPF / MVVM), System Integration, Performance Optimization & Verifiable AI-Agent Workflows.*
 
-專注桌面應用工程（WPF / MVVM）、系統整合、資料與影像處理流程、效能優化，以及可驗證的 AI-Agent 協作開發。
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![.NET / .NET Framework](https://img.shields.io/badge/.NET-.NET_Framework-512BD4?style=flat-square) ![WPF / MVVM](https://img.shields.io/badge/WPF-MVVM-0078D4?style=flat-square) ![C++ Interop](https://img.shields.io/badge/C%2B%2B-Native_DLL_Interop-00599C?style=flat-square) ![SQL Server](https://img.shields.io/badge/SQL_Server-Query_Optimization-CC2927?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square) ![MSTest](https://img.shields.io/badge/MSTest-932_Passing-16A34A?style=flat-square) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
-*Desktop software engineer building testable workflows, deterministic tools, and traceable AI-assisted development.*
+### 工程專注領域
 
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![.NET Framework 4.8](https://img.shields.io/badge/.NET_Framework-4.8-512BD4?style=flat-square) ![WPF / MVVM](https://img.shields.io/badge/WPF%20%2F%20MVVM-Desktop-0078D4?style=flat-square) ![MSTest](https://img.shields.io/badge/MSTest-Verification-5C2D91?style=flat-square) ![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=flat-square&logo=git&logoColor=white) ![AI-Agent Engineering](https://img.shields.io/badge/AI--Agent-Engineering-374151?style=flat-square)
+- **桌面應用與內部工具工程**：WPF / MVVM 分層設計、UI 無相依核心層（UI-free `Core`）與狀態隔離。
+- **跨語言系統整合與記憶體管理**：C# / C++ Native DLL 封裝與跨邊界記憶體生命週期排查。
+- **資料、影像與空間索引效能優化**：SQL 檢索優化、超大型影像存取評估（MMF）、k-d tree / Scapegoat Tree 空間查詢。
+- **可驗證的 AI-Agent 協作工程**：明確規格護欄、RED/GREEN TDD、自動化建置測試、唯讀 Diff 審查與事件追蹤。
 
-## 三個專案，一條工程主線
+---
 
-從互動操作與規則實作，走到可重現的策略驗證，再把 AI 協作過程留下可追溯的紀錄。
+## 作品集總覽：三個專案，一條工程主線
+
+從**做得出來**（規則與互動操作）、**驗證得了**（確定性回放與策略決策依據），到**追蹤得回去**（AI-Agent 執行歷程與 Git 可追溯性），累計 **932 項 MSTest 自動化測試通過、0 warnings**。
 
 ```mermaid
 flowchart LR
-    A["TradingPractice<br/>做得出來｜互動操作與規則"] --> B["MarketReplayLab<br/>驗證得了｜確定性回放與策略依據"] --> C["AgentSessionTracker<br/>追蹤得回去｜流程紀錄與可追溯性"]
+    A["01 TradingPractice<br/>做得出來｜委託規則與互動教學"] --> B["02 MarketReplayLab<br/>驗證得了｜確定性回放與策略依據"] --> C["03 AgentSessionTracker<br/>追蹤得回去｜Hook 紀錄與執行脈絡"]
 ```
 
-## 精選專案
+> 注：實作架構上，[TradingPractice](https://github.com/Bestluoder/TradingPractice) 亦直接重用 [MarketReplayLab](https://github.com/Bestluoder/MarketReplayLab) 的離線回放與撮合核心作為交易模擬環境；三個專案皆採 `.NET Framework 4.8`（貼合企業與工業桌面環境限制，同時將純領域邏輯完全解耦於 UI-free `Core` 層）。
 
-### 01 · [TradingPractice](https://github.com/Bestluoder/TradingPractice)
+| 專案 | 核心工程問題 | 關鍵架構與不變量 | 自動化驗證 |
+| :--- | :--- | :--- | :---: |
+| [**TradingPractice**](https://github.com/Bestluoder/TradingPractice) | 委託規則轉為可檢核的離線互動練習 | 依委託回報推進教學、重啟世代隔離防舊事件污染、執行期中／英／日三語保留狀態 | **206 / 206 PASS** · 0 warnings |
+| [**MarketReplayLab**](https://github.com/Bestluoder/MarketReplayLab) | 離線行情與策略回測的可重現與可解釋性 | `10^28` 精確虛擬時鐘、連續／變速／逐步回放結果一致、不可變決策依據、零 NuGet 相依 | **617 / 617 PASS** · 0 warnings |
+| [**AgentSessionTracker**](https://github.com/Bestluoder/AgentSessionTracker) | AI-Agent 多輪與子代理開發歷程的可追溯性 | Hooks 自動擷取 5 類事件、O(1) 容錯收據、明確預覽後冪等匯入、唯讀 Git 歷史整合 | **109 / 109 PASS** · 0 warnings |
 
-C# / WPF / MVVM 離線交易練習應用。實作下單驗證、離線回放整合、部分成交與取消流程；提供三種情境的互動教學，以及繁體中文、英文、日文的執行期切換。**206 項測試通過（0 warnings）**。
+---
 
-[![TradingPractice 互動教學畫面](https://raw.githubusercontent.com/Bestluoder/TradingPractice/main/docs/assets/demo-zh-tutorial.png)](https://github.com/Bestluoder/TradingPractice)
+## 實機畫面預覽
 
-### 02 · [MarketReplayLab](https://github.com/Bestluoder/MarketReplayLab)
+| [01 · TradingPractice](https://github.com/Bestluoder/TradingPractice) | [02 · MarketReplayLab](https://github.com/Bestluoder/MarketReplayLab) | [03 · AgentSessionTracker](https://github.com/Bestluoder/AgentSessionTracker) |
+| :---: | :---: | :---: |
+| [![TradingPractice 互動教學與離線回放](https://raw.githubusercontent.com/Bestluoder/TradingPractice/main/docs/assets/demo-zh-tutorial.png)](https://github.com/Bestluoder/TradingPractice) | [![MarketReplayLab K 線與權益曲線](https://raw.githubusercontent.com/Bestluoder/MarketReplayLab/main/docs/assets/historical-chart-equity.png)](https://github.com/Bestluoder/MarketReplayLab) | [![AgentSessionTracker 主副 Agent 階層追蹤](https://raw.githubusercontent.com/Bestluoder/AgentSessionTracker/main/docs/assets/workspace-sessions.png)](https://github.com/Bestluoder/AgentSessionTracker) |
+| 離線委託 10→4→取消 6、三情境教學、中／英／日即時切換 | K 線＋SMA 疊加、買賣標記、決策依據與權益曲線 | 專案／任務／主副 Agent 階層、Hooks 與 Git 紀錄整合 |
 
-確定性的 C# / WPF 市場回放與策略實驗室。以虛擬 UTC 時鐘驅動 CSV 與 bar 聚合，提供 SMA、EMA、RSI 指標，以及 Buy-and-Hold、SMA Crossover 策略；保留不可變的決策依據，並呈現投資組合帳務、K 線與權益曲線。**617 項測試通過（0 warnings），零 NuGet 相依套件**。
+---
 
-[![MarketReplayLab 歷史走勢與權益曲線](https://raw.githubusercontent.com/Bestluoder/MarketReplayLab/main/docs/assets/historical-chart-equity.png)](https://github.com/Bestluoder/MarketReplayLab)
+## AI-Agent 協作工程流程
 
-### 03 · [AgentSessionTracker](https://github.com/Bestluoder/AgentSessionTracker)
-
-本機 C# / WPF AI-Agent 開發紀錄工具。記錄開發工作階段、唯讀匯入 Git 歷史，支援 JSON 備份與還原，並以 Agent Trace JSONL v1 追蹤 parent / child run 關係。**109 項測試通過（0 warnings）**。
-
-[![AgentSessionTracker 工作階段畫面](https://raw.githubusercontent.com/Bestluoder/AgentSessionTracker/main/docs/assets/workspace-sessions.png)](https://github.com/Bestluoder/AgentSessionTracker)
-
-## AI-Agent 協作流程
-
-把規格、測試、變更審查與人工驗收串成可檢查的開發流程。
+三個公開專案皆遵循一致的可驗證開發閉環，由人類掌控規格邊界、審查取捨與最終驗收：
 
 ```mermaid
 flowchart LR
-    A["Spec & Boundary"] --> B["RED Test"] --> C["Minimal GREEN"] --> D["Automated Build / Test Verification"] --> E["Read-Only Diff Review"] --> F["Human Acceptance"]
+    S1["1. 規格與護欄<br/>需求拆解 · 寫入範圍 · 測試邊界"] --> S2["2. 測試驅動實作<br/>RED 失敗測試 → 最小 GREEN → verify.cmd"] --> S3["3. 審查與驗收<br/>唯讀 Diff 審查 · 實機確認 · 追蹤建檔"]
 ```
